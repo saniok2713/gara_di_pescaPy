@@ -13,6 +13,11 @@ class Gara:
         self.data = data
         self.tesserati = []
 
+codice_tesserato = 0
+codice_gara = 0
+tesserati = []
+gare = []
+
 
 def nuovo_tesserato(codice):
     nome = input("Inserisci il nome: ")
@@ -22,9 +27,27 @@ def nuovo_tesserato(codice):
     tesserati.append(tesserato)
 
 
-codice_tesserato = 0
-tesserati = []
-gare = []
+def nuova_gara(codice):
+    nome = input("Inserisci nome gara: ")
+    data_g = input("Inserisci data gara: ")
+    gara = Gara(codice, nome, data_g)
+    gare.append(gara)
+
+
+def assegna_tesserato_gara():
+    pass
+
+
+def cerca_tesserato(codice):
+    for tesserato in tesserati:
+        pass
+
+
+def cerca_gara(codice):
+    pass
+
+
+
 
 run = True
 while run:
@@ -41,13 +64,28 @@ while run:
             run = False
             print("A PRESTO!")
         case 1:
+            codice_tesserato += 1
             nuovo_tesserato(codice_tesserato)
 
         case 2:
-            pass
+            codice_gara += 1
+            nuova_gara(codice_gara)
 
         case 3:
-            pass
+            codice_t = int(input("Inserisci codice tesserato: "))
+            esito_tesserato = cerca_tesserato(codice_t)
+            if esito_tesserato is None:
+                print("Tesserato non trovato!")
+            else:
+                print(
+                    f"Nome: {esito_tesserato.nome} Cognome: {esito_tesserato.cognome}"
+                )
+                codice_g = int(input("Inserisci codice gara: "))
+                esito_gara = cerca_gara(codice_g)
+                if esito_gara is None:
+                    print("Gara non trovata!")
+                else:
+                    print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
 
         case 4:
             pass
