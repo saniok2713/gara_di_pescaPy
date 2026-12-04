@@ -13,6 +13,7 @@ class Gara:
         self.data = data
         self.tesserati = []
 
+
 codice_tesserato = 0
 codice_gara = 0
 tesserati = []
@@ -34,19 +35,18 @@ def nuova_gara(codice):
     gare.append(gara)
 
 
-def assegna_tesserato_gara():
-    pass
-
-
 def cerca_tesserato(codice):
     for tesserato in tesserati:
-        pass
+        if tesserato.codice == codice:
+            return tesserato
+    return None
 
 
 def cerca_gara(codice):
-    pass
-
-
+    for gara in gare:
+        if gara.codice == codice:
+            return gara
+    return None
 
 
 run = True
@@ -86,6 +86,11 @@ while run:
                     print("Gara non trovata!")
                 else:
                     print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
+                    esito = input("Vuoi assegnare tesserato all gara?(s/n) ")
+                    if esito == "n":
+                        print("INterrotto dal utente!")
+                    else:
+                        esito_gara.tesserati.append(esito_tesserato)
 
         case 4:
             pass
