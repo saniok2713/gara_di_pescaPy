@@ -11,7 +11,7 @@ class Gara:
         self.codice = codice
         self.nome = nome
         self.data = data
-        self.tesserati = []
+        self.partecipanti = []
 
 
 codice_tesserato = 0
@@ -49,6 +49,16 @@ def cerca_gara(codice):
     return None
 
 
+def controlla_tesserato(codice_t, codice_g):
+    for gara in gare:
+        if gara.codice == codice_g:
+            for partecipante in gara.partecipanti:
+                tesserato = partecipante["tesserato"]
+                if tesserato.codice == codice_t:
+                    return True
+    return False
+
+
 run = True
 while run:
     print("----GARA DI PESCA----")
@@ -72,25 +82,36 @@ while run:
             nuova_gara(codice_gara)
 
         case 3:
-            codice_t = int(input("Inserisci codice tesserato: "))
-            esito_tesserato = cerca_tesserato(codice_t)
+            codice_tesserato = int(input("Inserisci codice tesserato: "))
+            esito_tesserato = cerca_tesserato(codice_tesserato)
             if esito_tesserato is None:
                 print("Tesserato non trovato!")
             else:
                 print(
                     f"Nome: {esito_tesserato.nome} Cognome: {esito_tesserato.cognome}"
                 )
-                codice_g = int(input("Inserisci codice gara: "))
-                esito_gara = cerca_gara(codice_g)
+                codice_gara = int(input("Inserisci codice gara: "))
+                esito_gara = cerca_gara(codice_gara)
                 if esito_gara is None:
                     print("Gara non trovata!")
                 else:
                     print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
-                    esito = input("Vuoi assegnare tesserato all gara?(s/n) ")
-                    if esito == "n":
-                        print("INterrotto dal utente!")
+                    esito = controlla_tesserato(codice_tesserato, codice_gara)
+                    if esito == True:
+                        print("Gia inserito")
                     else:
-                        esito_gara.tesserati.append(esito_tesserato)
+                        esito = input("Vuoi assegnare tesserato all gara?(s/n) ")
+                        if esito == "n":
+                            print("Interrotto dal utente!")
+                        else:
+                            peso = float(input("Peso del pescato: "))
+                            numero = int(input("Numero del pescato: "))
+                            partecipante = {
+                                "tesserato": esito_tesserato,
+                                "peso": peso,
+                                "numero": numero,
+                            }
+                            esito_gara.partecipanti.append(partecipante)
 
         case 4:
             pass
