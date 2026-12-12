@@ -92,21 +92,21 @@ while run:
             nuova_gara(codice_gara)
 
         case 3:
-            codice_tesserato = int(input("Inserisci codice tesserato: "))
-            esito_tesserato = cerca_tesserato(codice_tesserato)
+            codice_t = int(input("Inserisci codice tesserato: "))
+            esito_tesserato = cerca_tesserato(codice_t)
             if esito_tesserato is None:
                 print("Tesserato non trovato!")
             else:
                 print(
                     f"Nome: {esito_tesserato.nome} Cognome: {esito_tesserato.cognome}"
                 )
-                codice_gara = int(input("Inserisci codice gara: "))
-                esito_gara = cerca_gara(codice_gara)
+                codice_g = int(input("Inserisci codice gara: "))
+                esito_gara = cerca_gara(codice_g)
                 if esito_gara is None:
                     print("Gara non trovata!")
                 else:
                     print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
-                    esito = controlla_tesserato(codice_tesserato, codice_gara)
+                    esito = controlla_tesserato(codice_t, codice_g)
                     if esito == True:
                         print("Gia inserito")
                     else:
@@ -126,20 +126,20 @@ while run:
                             esito_gara.partecipanti.append(partecipante)
 
         case 4:
-            codice_tesserato = int(input("Inserisci codice tesserato: "))
-            esito_tesserato = cerca_tesserato(codice_tesserato)
+            codice_t = int(input("Inserisci codice tesserato: "))
+            esito_tesserato = cerca_tesserato(codice_t)
             if esito_tesserato is None:
                 print("Tesserato non trovato!")
             else:
                 print(
                     f"Nome: {esito_tesserato.nome} Cognome: {esito_tesserato.cognome} Data di nascita: {esito_tesserato.data_n}"
                 )
-                gare_trovate = cerca_tesserato_nelle_gare(codice_tesserato)
+                gare_trovate = cerca_tesserato_nelle_gare(codice_t)
                 for gara in gare_trovate:
                     print(f"NomeGara: {gara.nome} Data: {gara.data}")
                     for partecipante in gara.partecipanti:
                         tesserato = partecipante["tesserato"]
-                        if tesserato.codice == codice_tesserato:
+                        if tesserato.codice == codice_t:
                             print(
                                 f"Peso: {partecipante['peso']}  Numero pessci: {partecipante['numero']} Punteggio: {partecipante['punteggio']}"
                             )
