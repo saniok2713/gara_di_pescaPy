@@ -59,6 +59,16 @@ def controlla_tesserato(codice_t, codice_g):
     return False
 
 
+def cerca_tesserato_nelle_gare(codice_t):
+    lista_gare = []
+    for gara in gare:
+        for partecipante in gara.partecipanti:
+            tesserato = partecipante["tesserato"]
+            if tesserato.codice == codice_t:
+                lista_gare.append(gara)
+    return lista_gare
+
+
 run = True
 while run:
     print("----GARA DI PESCA----")
@@ -106,16 +116,33 @@ while run:
                         else:
                             peso = float(input("Peso del pescato: "))
                             numero = int(input("Numero del pescato: "))
+                            punteggio = peso / numero
                             partecipante = {
                                 "tesserato": esito_tesserato,
                                 "peso": peso,
                                 "numero": numero,
+                                "punteggio": punteggio,
                             }
                             esito_gara.partecipanti.append(partecipante)
 
         case 4:
-            pass
-
+            codice_tesserato = int(input("Inserisci codice tesserato: "))
+            esito_tesserato = cerca_tesserato(codice_tesserato)
+            if esito_tesserato is None:
+                print("Tesserato non trovato!")
+            else:
+                print(
+                    f"Nome: {esito_tesserato.nome} Cognome: {esito_tesserato.cognome} Data di nascita: {esito_tesserato.data_n}"
+                )
+                gare_trovate = cerca_tesserato_nelle_gare(codice_tesserato)
+                for gara in gare_trovate:
+                    print(f"NomeGara: {gara.nome} Data: {gara.data}")
+                    for partecipante in gara.partecipanti:
+                        tesserato = partecipante["tesserato"]
+                        if tesserato.codice == codice_tesserato:
+                            print(
+                                f"Peso: {partecipante['peso']}  Numero pessci: {partecipante['numero']} Punteggio: {partecipante['punteggio']}"
+                            )
         case 5:
             pass
 
