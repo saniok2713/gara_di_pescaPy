@@ -144,7 +144,12 @@ while run:
                                 f"Peso: {partecipante['peso']}  Numero pessci: {partecipante['numero']} Punteggio: {partecipante['punteggio']}"
                             )
         case 5:
-            pass
+            codice_g = int(input("Inserici il codice gara: "))
+            esito_gara = cerca_gara(codice_g)
+            if esito_gara is None:
+                print("Gara non trovata!")
+            else:
+                print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
 
         case _:
             print("Non valido!")
