@@ -14,8 +14,8 @@ class Gara:
         self.partecipanti = []
 
 
-codice_tesserato = 5
-codice_gara = 4
+codice_tesserato = 4
+codice_gara = 1
 
 tesserati = [
     Tesserato(1, "Alex", "Al", 15),
