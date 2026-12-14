@@ -14,10 +14,44 @@ class Gara:
         self.partecipanti = []
 
 
-codice_tesserato = 0
-codice_gara = 0
-tesserati = []
-gare = []
+codice_tesserato = 5
+codice_gara = 4
+
+tesserati = [
+    Tesserato(1, "Alex", "Al", 15),
+    Tesserato(2, "Robert", "Ro", 8),
+    Tesserato(3, "Daniel", "Da", 31),
+    Tesserato(4, "Mihai", "Mi", 24),
+]
+
+gare = [Gara(1, "Gara1", 15)]
+
+gare[0].partecipanti = [
+    {
+        "tesserato": tesserati[0],
+        "peso": 124.57,
+        "numero": 5,
+        "punteggio": 124.57 / 5,
+    },
+    {
+        "tesserato": tesserati[1],
+        "peso": 1865.8,
+        "numero": 6,
+        "punteggio": 1865.8 / 6,
+    },
+    {
+        "tesserato": tesserati[2],
+        "peso": 715.4,
+        "numero": 3,
+        "punteggio": 715.4 / 3,
+    },
+    {
+        "tesserato": tesserati[3],
+        "peso": 820.12,
+        "numero": 4,
+        "punteggio": 820.12 / 4,
+    },
+]
 
 
 def nuovo_tesserato(codice):
@@ -150,6 +184,13 @@ while run:
                 print("Gara non trovata!")
             else:
                 print(f"Nome: {esito_gara.nome} Data: {esito_gara.data}")
-
+                vincitore = max(esito_gara.partecipanti, key=lambda x: x["punteggio"])
+                tesserato = vincitore["tesserato"]
+                print("-------------------VINCITORE GARA-------------------")
+                print(f"Nome: {tesserato.nome} Cognome: {tesserato.cognome}")
+                print(
+                    f"Peso: {vincitore['peso']} Numero pesci: {vincitore['numero']} Punteggio: {vincitore['punteggio']:.2f}"
+                )
+                print("----------------------------------------------------")
         case _:
             print("Non valido!")
